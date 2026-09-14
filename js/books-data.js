@@ -85,6 +85,16 @@ const books = [
     badge: "Kindle Unlimited 対象"
   },
   {
+    id: "toroku45nichime",
+    title: "登録45日目、初めての1円が生まれた日: PV3から42、そして初収益へ。数字で見るnote成長ロードマップ",
+    author: "note収益化アドバイザー 水月 雫",
+    description: "PV3から42へ、時短勤務ママが初めての1円を稼ぐまでのリアルな軌跡。数字で見るnote成長ロードマップ。",
+    coverImage: "images/b0hjl811z9.jpg",
+    amazonUrl: "https://www.amazon.co.jp/dp/B0HJL811Z9",
+    category: "ebook",
+    badge: "Kindle Unlimited 対象"
+  },
+  {
     id: "kansatsuryoku-sainou",
     title: "観察力は、才能じゃない。 ―5つの技術で、相手の本音が見えてくる―",
     author: "arato",
