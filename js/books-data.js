@@ -5,7 +5,7 @@
  *
  *  【並び順のルール】※重要
  *   books 配列の 1〜3番目は「売れ筋・人気作」として固定表示する枠です。
- *   （現在: 1.結婚してはいけない男の脳科学的見分け方 / 2.衝動買いは脳のバグである /
+ *   （現在: 1.結婚してはいけない男の脳科学的見分け方 / 2.フリーランス1年目の教科書 /
  *          3.2026年版Googleマップ超進化論）
  *   この3冊は新刊が出ても動かさず、そのままの位置をキープしてください。
  *
@@ -65,12 +65,12 @@ const books = [
     badge: "Kindle Unlimited 対象"
   },
   {
-    id: "shodogai-bug",
-    title: "衝動買いは脳のバグである ―最新脳科学が教える「損しない」お金の使い方―",
-    author: "脳科学マネーアドバイザー 雫",
-    description: "「また買っちゃった…」はあなたのせいじゃない。最新脳科学が教える、年間50万円を守る「損しない」お金の使い方。",
-    coverImage: "images/3.png",
-    amazonUrl: "https://www.amazon.co.jp/dp/B0G2T6JDR4",
+    id: "b0gxrtfj33",
+    title: "フリーランス1年目の教科書: 独立前の準備から確定申告まで、最初の1年でつまずかないための実務と心構え",
+    author: "フリーランス実務アドバイザー 水月 雫",
+    description: "開業届、確定申告、保険と年金、仕事の取り方。独立前の準備から最初の1年でつまずかないための実務と心構えをまとめた教科書。",
+    coverImage: "images/b0gxrtfj33.jpg",
+    amazonUrl: "https://www.amazon.co.jp/dp/B0GXRTFJ33",
     category: "ebook",
     badge: "Kindle Unlimited 対象"
   },
@@ -81,6 +81,76 @@ const books = [
     description: "探す・迷う・悩む時間はもう終わり。Geminiと歩く超・活用術。AI時代の最強パートナー、完全マニュアル。",
     coverImage: "images/11.png",
     amazonUrl: "https://www.amazon.co.jp/dp/B0FPD7GHFL",
+    category: "ebook",
+    badge: "Kindle Unlimited 対象"
+  },
+  {
+    id: "b0hrsgxhmr",
+    title: "人間証明書: 見抜く、確かめる、守る、示す。AI時代に本物と伝わる自衛手順",
+    author: "AIアドバイザー 水月 雫",
+    description: "その声は、本当に家族ですか？AIの偽物を見抜き、確かめ、守り、本物だと示す。専門用語なしでまとめた自衛の手順書。",
+    coverImage: "images/b0hrsgxhmr.jpg",
+    amazonUrl: "https://www.amazon.co.jp/dp/B0HRSGXHMR",
+    category: "ebook",
+    badge: "Kindle Unlimited 対象"
+  },
+  {
+    id: "b0hrshg9xb",
+    title: "夜中にラーメンが食べたくなる脳: 飯テロもストレス食いも夜ふかしも、同じしくみで動いている 「人の欲」シリーズ",
+    author: "暮らしの心理学ライター 水月 雫",
+    description: "夜中の「食べたい」は意志の弱さではなく脳のしくみ。我慢に頼らず止まる方法を、漫画つきでやさしく解説。「人の欲」シリーズ第5巻。",
+    coverImage: "images/b0hrshg9xb.jpg",
+    amazonUrl: "https://www.amazon.co.jp/dp/B0HRSHG9XB",
+    category: "ebook",
+    badge: "Kindle Unlimited 対象"
+  },
+  {
+    id: "b0hqn8q7fj",
+    title: "「あと1回」がやめられない脳: ガチャもクレーンゲームもスマホも、同じしくみで動いている 「人の欲」シリーズ",
+    author: "暮らしの心理学ライター 水月 雫",
+    description: "ガチャもクレーンゲームもスマホも、同じしくみで動いている。意志ではなく「しくみ」で止まる方法。「人の欲」シリーズ第4巻。",
+    coverImage: "images/b0hqn8q7fj.jpg",
+    amazonUrl: "https://www.amazon.co.jp/dp/B0HQN8Q7FJ",
+    category: "ebook",
+    badge: "Kindle Unlimited 対象"
+  },
+  {
+    id: "b0hlyr4h79",
+    title: "「いいね」がやめられない脳: 認められたいのは弱さじゃない 「人の欲」シリーズ",
+    author: "暮らしの心理学ライター 水月 雫",
+    description: "いいねの数が気になって、何度もスマホを見てしまう。認められたいのは弱さじゃない。承認欲求と上手に付き合うための一冊。",
+    coverImage: "images/b0hlyr4h79.jpg",
+    amazonUrl: "https://www.amazon.co.jp/dp/B0HLYR4H79",
+    category: "ebook",
+    badge: "Kindle Unlimited 対象"
+  },
+  {
+    id: "b0hlwrmznq",
+    title: "推しに貢ぎたくなる脳: 推しも恋も「欲しい」のしくみで動いている 「人の欲」シリーズ",
+    author: "暮らしの心理学ライター 水月 雫",
+    description: "推しのためなら…で今月もお金が残らない。推しも恋も「欲しい」のしくみで動いている。推し活と上手に付き合うための一冊。",
+    coverImage: "images/b0hlwrmznq.jpg",
+    amazonUrl: "https://www.amazon.co.jp/dp/B0HLWRMZNQ",
+    category: "ebook",
+    badge: "Kindle Unlimited 対象"
+  },
+  {
+    id: "b0hlt4tk8k",
+    title: "買ったのに満たされない脳: お金が貯まらないのは脳のせい 「人の欲」シリーズ",
+    author: "暮らしの心理学ライター 水月 雫",
+    description: "欲しかったはずなのに、届いたら冷めていた。お金が貯まらないのは脳のせい。物欲のしくみを解き明かす「人の欲」シリーズ第1巻。",
+    coverImage: "images/b0hlt4tk8k.jpg",
+    amazonUrl: "https://www.amazon.co.jp/dp/B0HLT4TK8K",
+    category: "ebook",
+    badge: "Kindle Unlimited 対象"
+  },
+  {
+    id: "b0hjpk5jwc",
+    title: "1日15分のAI×note副業: AIに丸投げしない忙しい人の時短収益化ロードマップ 登録45日目、初めての1円が生まれた日",
+    author: "note収益化アドバイザー 水月 雫",
+    description: "平日は仕事、休日は家事と育児で時間がない人へ。AIに丸投げせず、1日15分で始めるnote副業の時短収益化ロードマップ。",
+    coverImage: "images/b0hjpk5jwc.jpg",
+    amazonUrl: "https://www.amazon.co.jp/dp/B0HJPK5JWC",
     category: "ebook",
     badge: "Kindle Unlimited 対象"
   },
@@ -201,6 +271,16 @@ const books = [
     description: "家事按分の境界線から青色申告65万円控除まで、AIと一緒に確定申告を攻略するフリーランス・個人事業主必読の一冊。",
     coverImage: "images/4.jpg",
     amazonUrl: "https://www.amazon.co.jp/dp/B0GBZFP912",
+    category: "ebook",
+    badge: "Kindle Unlimited 対象"
+  },
+  {
+    id: "shodogai-bug",
+    title: "衝動買いは脳のバグである ―最新脳科学が教える「損しない」お金の使い方―",
+    author: "脳科学マネーアドバイザー 雫",
+    description: "「また買っちゃった…」はあなたのせいじゃない。最新脳科学が教える、年間50万円を守る「損しない」お金の使い方。",
+    coverImage: "images/3.png",
+    amazonUrl: "https://www.amazon.co.jp/dp/B0G2T6JDR4",
     category: "ebook",
     badge: "Kindle Unlimited 対象"
   },
