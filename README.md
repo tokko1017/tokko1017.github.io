@@ -66,6 +66,23 @@ node scripts/validate-books.js
 
    id の重複や必須項目の入力漏れがあれば、ここでエラーとして教えてくれます。
 
+### シリーズ本を追加するとき
+
+シリーズ本は、電子書籍の「シリーズ」欄にシリーズごとにまとまって、巻数の順に表示されます。
+現在のシリーズは「人の欲」シリーズ（`hito-no-yoku`）と、わが家の天使は、本業・破壊神でした（`wagaya-tenshi`）です。
+
+- ふつうの新刊と同じ手順で4番目に入れたうえで、ブロックに次の2行を書き足すだけでOK
+  （最新刊の枠とシリーズ欄の両方に表示されます）
+
+```js
+  series: "hito-no-yoku",   // SITE_CONFIG.series の key
+  seriesVolume: 6           // 何巻目か（半角数字）
+```
+
+- 新しいシリーズを始めるときは、`js/books-data.js` の `SITE_CONFIG.series` に
+  `{ key, label, description, volumeLabel }` を1件追加してください
+  （`volumeLabel` は `"第{n}巻"` や `"第{n}話"` のように書くと、{n} が巻数になります）
+
 ---
 
 ## 3. GitHub Pages で公開する（無料・初回のみ設定）

@@ -185,6 +185,84 @@ main {
   background: var(--accent-dark);
 }
 
+/* ---------- シリーズ表示 ---------- */
+.sub-heading {
+  font-size: 1.1rem;
+  margin: 48px 0 18px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  line-height: 1.4;
+}
+
+.series-block {
+  background: var(--surface); /* color-mix 非対応ブラウザ用 */
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  padding: 22px 22px 26px;
+  margin-bottom: 28px;
+}
+
+.series-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.series-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.series-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.series-desc {
+  margin: 8px 0 18px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.book-volume {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+/* スマホでは、シリーズの本を横スクロールで並べる */
+@media (max-width: 600px) {
+  .series-block {
+    padding: 18px 0 20px;
+  }
+  .series-head,
+  .series-desc {
+    padding: 0 16px;
+  }
+  .series-grid {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 6px 16px 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .series-grid .book-card {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+}
+
 .empty-state {
   padding: 32px 20px;
   text-align: center;

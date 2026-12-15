@@ -32,6 +32,14 @@
  *   category    : "ebook"（電子書籍） または "paperback"（ペーパーバック）
  *   badge       : （任意）"Kindle Unlimited 対象" など、カードに表示したいタグ文言。
  *                 不要な場合は空文字 "" のままでOK
+ *   series      : （任意）シリーズ本のときだけ書く。下の SITE_CONFIG.series の key を指定
+ *                 （例: "hito-no-yoku"）。書いた本は「シリーズ」のまとまりに巻数順で表示されます
+ *   seriesVolume: （series を書いたときは必須）何巻目か（半角数字。例: 6）
+ *
+ *  【シリーズの新刊を出したとき】
+ *   ふつうの新刊と同じく4番目（最新刊の指定席）に入れ、series と seriesVolume を書き足すだけでOK。
+ *   最新刊の枠とシリーズのまとまりの両方に表示されます。
+ *   新しいシリーズを始めるときは、SITE_CONFIG.series に1件追加してください。
  * ============================================================
  */
 
@@ -50,6 +58,29 @@ const SITE_CONFIG = {
   categories: [
     { key: "ebook", label: "電子書籍（Kindle）", emptyText: "現在、電子書籍の準備中です。" },
     { key: "paperback", label: "ペーパーバック", emptyText: "ペーパーバック版は準備中です。今後追加予定です。" }
+  ],
+
+  // 売れ筋・最新刊として各カテゴリーの先頭に表示する冊数（books 配列の1〜4番目）
+  featuredCount: 4,
+
+  // シリーズの一覧（表示順もこの配列の順番で決まる）
+  //   key         : 本の series に書く半角英数字の名前
+  //   label       : シリーズ名
+  //   description : シリーズ見出しの下に出す一言紹介（不要なら空文字 ""）
+  //   volumeLabel : 巻数の表示形式。{n} が巻数に置き換わる（例: "第{n}巻" / "第{n}話"）
+  series: [
+    {
+      key: "hito-no-yoku",
+      label: "「人の欲」シリーズ",
+      description: "物欲・推し・承認欲求・やめられない欲・食欲。「欲しい」のしくみを脳と心理学からやさしく解き明かすシリーズ。どの巻からでも読めます。",
+      volumeLabel: "第{n}巻"
+    },
+    {
+      key: "wagaya-tenshi",
+      label: "わが家の天使は、本業・破壊神でした",
+      description: "全国のママが共感する、育児あるある満載のフルカラーコミックエッセイ。",
+      volumeLabel: "第{n}話"
+    }
   ]
 };
 
@@ -102,7 +133,9 @@ const books = [
     coverImage: "images/b0hrshg9xb.jpg",
     amazonUrl: "https://www.amazon.co.jp/dp/B0HRSHG9XB",
     category: "ebook",
-    badge: "Kindle Unlimited 対象"
+    badge: "Kindle Unlimited 対象",
+    series: "hito-no-yoku",
+    seriesVolume: 5
   },
   {
     id: "b0hqn8q7fj",
@@ -112,7 +145,9 @@ const books = [
     coverImage: "images/b0hqn8q7fj.jpg",
     amazonUrl: "https://www.amazon.co.jp/dp/B0HQN8Q7FJ",
     category: "ebook",
-    badge: "Kindle Unlimited 対象"
+    badge: "Kindle Unlimited 対象",
+    series: "hito-no-yoku",
+    seriesVolume: 4
   },
   {
     id: "b0hlyr4h79",
@@ -122,7 +157,9 @@ const books = [
     coverImage: "images/b0hlyr4h79.jpg",
     amazonUrl: "https://www.amazon.co.jp/dp/B0HLYR4H79",
     category: "ebook",
-    badge: "Kindle Unlimited 対象"
+    badge: "Kindle Unlimited 対象",
+    series: "hito-no-yoku",
+    seriesVolume: 3
   },
   {
     id: "b0hlwrmznq",
@@ -132,7 +169,9 @@ const books = [
     coverImage: "images/b0hlwrmznq.jpg",
     amazonUrl: "https://www.amazon.co.jp/dp/B0HLWRMZNQ",
     category: "ebook",
-    badge: "Kindle Unlimited 対象"
+    badge: "Kindle Unlimited 対象",
+    series: "hito-no-yoku",
+    seriesVolume: 2
   },
   {
     id: "b0hlt4tk8k",
@@ -142,7 +181,9 @@ const books = [
     coverImage: "images/b0hlt4tk8k.jpg",
     amazonUrl: "https://www.amazon.co.jp/dp/B0HLT4TK8K",
     category: "ebook",
-    badge: "Kindle Unlimited 対象"
+    badge: "Kindle Unlimited 対象",
+    series: "hito-no-yoku",
+    seriesVolume: 1
   },
   {
     id: "b0hjpk5jwc",
@@ -222,7 +263,9 @@ const books = [
     coverImage: "images/9.jpg",
     amazonUrl: "https://www.amazon.co.jp/dp/B0GNCKH9FD",
     category: "ebook",
-    badge: "Kindle Unlimited 対象"
+    badge: "Kindle Unlimited 対象",
+    series: "wagaya-tenshi",
+    seriesVolume: 3
   },
   {
     id: "wagaya-tenshi-02",
@@ -232,7 +275,9 @@ const books = [
     coverImage: "images/8.jpg",
     amazonUrl: "https://www.amazon.co.jp/dp/B0GM1PQNNM",
     category: "ebook",
-    badge: "Kindle Unlimited 対象"
+    badge: "Kindle Unlimited 対象",
+    series: "wagaya-tenshi",
+    seriesVolume: 2
   },
   {
     id: "wagaya-tenshi-01",
@@ -242,7 +287,9 @@ const books = [
     coverImage: "images/7.jpg",
     amazonUrl: "https://www.amazon.co.jp/dp/B0GLM7932M",
     category: "ebook",
-    badge: "Kindle Unlimited 対象"
+    badge: "Kindle Unlimited 対象",
+    series: "wagaya-tenshi",
+    seriesVolume: 1
   },
   {
     id: "iiko-yamete",

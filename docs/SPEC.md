@@ -57,6 +57,7 @@ IEEE準拠のフルSRS/SDDではなく、保守に必要な最小限の情報に
 | FR-BOOKLIST-005 | 表紙画像が読み込めない場合、壊れた画像アイコンではなくタイトル文字のフォールバック表示にする | Should | ACC-005 | TC-005 |
 | FR-BOOKLIST-006 | `amazonAssociateTag` を設定した場合、全Amazonリンクに自動でタグを付与する | Should | ACC-006 | TC-006 |
 | FR-BOOKLIST-007 | Amazonボタンは新しいタブで開く（`target="_blank" rel="noopener noreferrer"`） | Must | ACC-007 | TC-007 |
+| FR-BOOKLIST-011 | シリーズ本（`Book.series`を持つ本）は、各カテゴリー内で「売れ筋・最新刊（先頭`featuredCount`冊）→ シリーズごとのまとまり（巻数順）→ その他の作品」の順に表示する。先頭枠に入ったシリーズ本はシリーズ欄にも表示する | Should | ACC-011 | TC-011 |
 | FR-BOOKLIST-008 | push時にデータの入力ミス（id重複・必須項目欠落・不正カテゴリ）を自動検出し、デプロイ前に止める | Should | ACC-008 | TC-008 |
 
 ## 5. 非機能要件（NFR）
@@ -73,9 +74,10 @@ IEEE準拠のフルSRS/SDDではなく、保守に必要な最小限の情報に
 
 | ID | 内容 |
 |---|---|
-| DATA-001 | `Book` = `{ id, title, author, description, coverImage, amazonUrl, category("ebook"｜"paperback"), badge }` |
-| DATA-002 | `SITE_CONFIG` = `{ siteTitle, introText, amazonAssociateTag, categories[] }`（`siteTitle`は出版レーベル名。著者名は個々の本に紐づくため`SITE_CONFIG`ではなく`Book.author`で管理する） |
+| DATA-001 | `Book` = `{ id, title, author, description, coverImage, amazonUrl, category("ebook"｜"paperback"), badge, series?, seriesVolume? }`（`series`は`SITE_CONFIG.series`のkey、`seriesVolume`は1以上の整数） |
+| DATA-002 | `SITE_CONFIG` = `{ siteTitle, introText, amazonAssociateTag, categories[], featuredCount, series[] }`（`siteTitle`は出版レーベル名。著者名は個々の本に紐づくため`SITE_CONFIG`ではなく`Book.author`で管理する） |
 | DATA-003 | `categories[]` の各要素 = `{ key, label, emptyText }`（カテゴリーの表示名・並び順・空状態文言を制御） |
+| DATA-004 | `series[]` の各要素 = `{ key, label, description, volumeLabel }`（シリーズの表示順・名前・紹介文・巻数表記`"第{n}巻"`等を制御） |
 
 ## 7. 外部連携（API）
 
@@ -100,6 +102,7 @@ IEEE準拠のフルSRS/SDDではなく、保守に必要な最小限の情報に
 | ACC-008 | id重複や必須項目欠落があると `node scripts/validate-books.js` がエラー終了する | TC-008: 意図的に不正データを入れて実行し、エラー検出を確認（実施済み・below参照） |
 | ACC-009 | ページ上部・タブタイトル・フッターに「アラト出版」が表示され、著者名の一覧は表示されない。各本カードには個別の著者名が表示される | TC-009: `siteTitle`変更後の表示と、本ごとの`author`表示を確認（実施済み・below参照） |
 | ACC-010 | 各カテゴリー内で、`books`配列の先頭にある本ほどページの上に表示される（新しい本が上） | TC-010: 配列の並び順とAmazon ASINの発行順（新しいASINほど新しい本）を照合し、新しい順に並んでいることを確認（実施済み） |
+| ACC-011 | シリーズ本がシリーズごとにまとまり、巻数の小さい順に「第N巻／第N話」付きで表示される。375px幅では横スクロールで表示される。未登録のseriesや不正なseriesVolumeは `validate-books.js` がエラーにする | TC-011: ブラウザで並び順・巻数表示・スマホ幅の横スクロールを確認し、seriesに未登録keyを入れて検証エラーになることを確認（実施済み） |
 
 ### 実施済みテスト結果
 

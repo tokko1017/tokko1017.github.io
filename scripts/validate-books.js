@@ -44,10 +44,18 @@ function main() {
     process.exit(1);
   }
 
+  const seriesKeys = new Set(
+    config && Array.isArray(config.series) ? config.series.map((s) => s && s.key).filter(Boolean) : []
+  );
+  if (config && config.series !== undefined && !Array.isArray(config.series)) {
+    errors.push("SITE_CONFIG.series は配列である必要があります。");
+  }
+
   if (!Array.isArray(books)) {
     errors.push("books は配列である必要があります。");
   } else {
     const seenIds = new Set();
+    const seenVolumes = new Map(); // "series:巻数" -> id
 
     books.forEach((book, index) => {
       const label = `books[${index}]${book && book.id ? ` (id: ${book.id})` : ""}`;
@@ -71,6 +79,23 @@ function main() {
 
       if (book && book.amazonUrl && !/^https?:\/\//.test(book.amazonUrl)) {
         errors.push(`${label}: amazonUrl は http(s):// から始まるURLにしてください。`);
+      }
+
+      if (book && book.series !== undefined && book.series !== "") {
+        if (!seriesKeys.has(book.series)) {
+          errors.push(`${label}: series "${book.series}" が SITE_CONFIG.series に登録されていません。`);
+        }
+        if (!Number.isInteger(book.seriesVolume) || book.seriesVolume < 1) {
+          errors.push(`${label}: seriesVolume には1以上の半角数字（巻数）を入れてください。`);
+        } else {
+          const volKey = `${book.series}:${book.seriesVolume}`;
+          if (seenVolumes.has(volKey)) {
+            warnings.push(`${label}: シリーズ "${book.series}" の第${book.seriesVolume}巻が "${seenVolumes.get(volKey)}" と重複しています。`);
+          }
+          seenVolumes.set(volKey, book.id);
+        }
+      } else if (book && book.seriesVolume !== undefined) {
+        warnings.push(`${label}: seriesVolume がありますが series が未設定です。`);
       }
 
       if (book && book.coverImage && !/^https?:\/\//.test(book.coverImage)) {

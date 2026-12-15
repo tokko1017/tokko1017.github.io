@@ -27,8 +27,11 @@
     }
   }
 
-  function renderBookCard(book, associateTag) {
+  function renderBookCard(book, associateTag, volumeText) {
     const href = withAssociateTag(book.amazonUrl || "#", associateTag);
+    const volumeHtml = volumeText
+      ? `<p class="book-volume">${escapeHtml(volumeText)}</p>`
+      : "";
     const badgeHtml = book.badge
       ? `<span class="badge">${escapeHtml(book.badge)}</span>`
       : "";
@@ -51,6 +54,7 @@
           ${badgeHtml}
         </div>
         <div class="book-body">
+          ${volumeHtml}
           <h3 class="book-title">${escapeHtml(book.title)}</h3>
           ${book.author ? `<p class="book-author">著者: ${escapeHtml(book.author)}</p>` : ""}
           <p class="book-desc">${escapeHtml(book.description)}</p>
@@ -62,7 +66,42 @@
     `;
   }
 
-  function renderCategorySection(categoryDef, booksInCategory, associateTag) {
+  function renderGrid(list, associateTag) {
+    if (!list.length) return "";
+    return `<div class="book-grid">${list.map((b) => renderBookCard(b, associateTag)).join("")}</div>`;
+  }
+
+  // シリーズ1つ分のまとまり（見出し＋巻数順の本）
+  function renderSeriesBlock(seriesDef, seriesBooks, associateTag) {
+    const sorted = seriesBooks
+      .slice()
+      .sort((a, b) => (Number(a.seriesVolume) || 0) - (Number(b.seriesVolume) || 0));
+    const volumeFormat = seriesDef.volumeLabel || "第{n}巻";
+    const cards = sorted
+      .map((b) => {
+        const volumeText = b.seriesVolume ? volumeFormat.replace("{n}", b.seriesVolume) : "";
+        return renderBookCard(b, associateTag, volumeText);
+      })
+      .join("");
+    return `
+      <section class="series-block" aria-label="${escapeHtml(seriesDef.label)}">
+        <div class="series-head">
+          <h3 class="series-title">${escapeHtml(seriesDef.label)}</h3>
+          <span class="series-count">全${sorted.length}冊</span>
+        </div>
+        ${seriesDef.description ? `<p class="series-desc">${escapeHtml(seriesDef.description)}</p>` : ""}
+        <div class="book-grid series-grid">${cards}</div>
+      </section>
+    `;
+  }
+
+  /*
+   * カテゴリー内の並び:
+   *   1. 先頭 featuredCount 冊（売れ筋・最新刊）… シリーズ本でもここに表示
+   *   2. シリーズごとのまとまり（SITE_CONFIG.series の順、巻数順）
+   *   3. その他の作品（シリーズに属さない残りの本、books 配列の順）
+   */
+  function renderCategorySection(categoryDef, booksInCategory, associateTag, seriesDefs, featuredCount) {
     const heading = `<h2>${escapeHtml(categoryDef.label)}</h2>`;
     if (!booksInCategory.length) {
       return `
@@ -72,13 +111,37 @@
         </section>
       `;
     }
-    const cards = booksInCategory
-      .map((b) => renderBookCard(b, associateTag))
+
+    const knownSeries = new Set(seriesDefs.map((s) => s.key));
+    const inSeries = (b) => b.series && knownSeries.has(b.series);
+
+    const featured = booksInCategory.slice(0, featuredCount);
+    const rest = booksInCategory.slice(featuredCount).filter((b) => !inSeries(b));
+
+    const seriesHtml = seriesDefs
+      .map((def) => {
+        const list = booksInCategory.filter((b) => b.series === def.key);
+        return list.length ? renderSeriesBlock(def, list, associateTag) : "";
+      })
       .join("");
+
+    // シリーズ本がないカテゴリーは、従来どおり1つのグリッドで表示
+    if (!seriesHtml) {
+      return `
+        <section class="category-section">
+          ${heading}
+          ${renderGrid(booksInCategory, associateTag)}
+        </section>
+      `;
+    }
+
     return `
       <section class="category-section">
         ${heading}
-        <div class="book-grid">${cards}</div>
+        ${renderGrid(featured, associateTag)}
+        <h3 class="sub-heading">シリーズ</h3>
+        ${seriesHtml}
+        ${rest.length ? `<h3 class="sub-heading">その他の作品</h3>${renderGrid(rest, associateTag)}` : ""}
       </section>
     `;
   }
@@ -107,11 +170,13 @@
         ];
 
     const associateTag = config.amazonAssociateTag || "";
+    const seriesDefs = Array.isArray(config.series) ? config.series : [];
+    const featuredCount = Number.isInteger(config.featuredCount) ? config.featuredCount : 4;
 
     const html = categories
       .map((cat) => {
         const inCategory = allBooks.filter((b) => b.category === cat.key);
-        return renderCategorySection(cat, inCategory, associateTag);
+        return renderCategorySection(cat, inCategory, associateTag, seriesDefs, featuredCount);
       })
       .join("");
 
