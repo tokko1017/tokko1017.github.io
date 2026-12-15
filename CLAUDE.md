@@ -44,7 +44,7 @@ docs/SPEC.md                                — 要件・設計メモ（軽量SR
 `Book`: `{ id, title, author, description, coverImage, amazonUrl, category: "ebook"|"paperback", badge, series?, seriesVolume? }`
 `SITE_CONFIG`: `{ siteTitle, introText, amazonAssociateTag, categories[], featuredCount, series[] }`
 シリーズ本は `Book.series`（`SITE_CONFIG.series[].key`）と `seriesVolume` を持ち、各カテゴリー内で
-「先頭 featuredCount 冊 → シリーズごとのまとまり（巻数順）→ その他の作品」の順に表示される。
+「本の一覧（先頭 featuredCount 冊＋シリーズ以外の本を見出しなしで続ける）→ シリーズごとのまとまり（巻数順）」の順に表示され、その後にペーパーバックが続く。
 `siteTitle` は出版レーベル名（例: 「アラト出版」）として全ページ共通表示。著者名は個々の本に紐づくため
 `SITE_CONFIG` には持たせず `Book.author` で管理する（本ごとに著者が異なるため）。
 詳細は `docs/SPEC.md` セクション6。

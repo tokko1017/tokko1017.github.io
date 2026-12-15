@@ -97,9 +97,9 @@
 
   /*
    * カテゴリー内の並び:
-   *   1. 先頭 featuredCount 冊（売れ筋・最新刊）… シリーズ本でもここに表示
+   *   1. 本の一覧（books 配列の順）… 先頭 featuredCount 冊（売れ筋・最新刊）はシリーズ本でもここに表示し、
+   *      それ以降はシリーズに属さない本だけをそのまま続けて表示
    *   2. シリーズごとのまとまり（SITE_CONFIG.series の順、巻数順）
-   *   3. その他の作品（シリーズに属さない残りの本、books 配列の順）
    */
   function renderCategorySection(categoryDef, booksInCategory, associateTag, seriesDefs, featuredCount) {
     const heading = `<h2>${escapeHtml(categoryDef.label)}</h2>`;
@@ -138,10 +138,9 @@
     return `
       <section class="category-section">
         ${heading}
-        ${renderGrid(featured, associateTag)}
+        ${renderGrid(featured.concat(rest), associateTag)}
         <h3 class="sub-heading">シリーズ</h3>
         ${seriesHtml}
-        ${rest.length ? `<h3 class="sub-heading">その他の作品</h3>${renderGrid(rest, associateTag)}` : ""}
       </section>
     `;
   }
